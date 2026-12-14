@@ -283,6 +283,7 @@ img{display:block;max-width:100%;height:auto}
 .foot .with{font-style:italic;font-size:18px;margin-top:14px}
 .foot .fams{font-weight:600;font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:var(--rust);margin-top:2px}
 </style>
+<div class="last">
 <section class="venue rv" id="venue"><div class="col">
   <h2>The venue</h2>
   <div class="nm">Sheraton Grand ECR Chennai</div>
@@ -295,6 +296,68 @@ img{display:block;max-width:100%;height:auto}
   <div class="script">Dalmia <span>&amp;</span> Goel</div>
   <div class="fams">Families</div>
 </div></footer>
+</div>
+
+<!-- ============ LAPTOPS: one section per screen ============ -->
+<style>
+@media (min-width:1024px) and (min-height:680px) and (hover:hover) and (pointer:fine){
+  :root{--tabs:65px;--cdh:92px;--ih:calc(36vh - 90px)}
+  html{scroll-padding-top:0}
+
+  /* screen 1: names beside the painting, countdown along the bottom */
+  .hero{height:calc(100vh - var(--cdh));display:grid;grid-template-columns:minmax(380px,1fr) auto;align-items:center;gap:32px;max-width:1560px;margin:0 auto;padding:24px 48px;scroll-snap-align:start}
+  .hero .col{max-width:none;padding:0}
+  .hero .g{width:76px}
+  .hero .dev{font-size:17px}
+  .hero h1{font-size:clamp(64px,6.2vw,96px)}
+  .scene{margin:0;max-width:none;width:min(calc((100vh - var(--cdh) - 48px) * 1.259),calc(100vw - 96px - 32px - 400px))}
+  .count{height:var(--cdh);padding:0 24px;display:flex;align-items:center;justify-content:center;gap:clamp(24px,4vw,64px)}
+  .count p{margin:0;font-size:20px}
+  .cd b{font-size:40px}
+  .count .btn{margin-top:0}
+
+  /* screen 2: families */
+  .fam{height:100vh;display:grid;align-content:center;padding:0;scroll-snap-align:start}
+  .fam .pic{max-width:min(380px,calc((100vh - 120px) * .806))}
+  .fam .col>.orn{display:none}
+
+  /* screens 3-5: one day per screen, events side by side */
+  .day{height:calc(100vh - var(--tabs));display:flex;align-items:center;padding:0;scroll-snap-align:start;scroll-margin-top:var(--tabs)}
+  .day>.col{width:100%;max-width:min(1400px,94vw);padding:0 40px;display:grid;grid-template-columns:repeat(var(--n,1),minmax(0,1fr));column-gap:clamp(28px,3vw,48px);align-items:start}
+  .dh{grid-column:1/-1;margin-bottom:clamp(10px,2.6vh,32px)}
+  .dh h2{font-size:clamp(40px,6vh,60px)}
+  .gloss-hint{font-size:15px;margin-top:2px}
+  .ev,.ev.pic,.ev.band{display:block;margin:0;max-width:none}
+  .ev.pic .art{height:var(--ih);display:flex;align-items:center;margin:0 0 14px}
+  .ev .art .live{width:min(100%,calc(var(--ih) * var(--ar,1.5)));margin:0 auto}
+  .ev.band .travel{height:var(--ih);align-items:center;margin:0 0 14px}
+  .day>.col>.ev.band:only-of-type{justify-self:center;width:min(560px,100%)}
+  .day>.col>.ev.band:only-of-type .travel{height:120px;margin:0 0 10px;gap:28px}
+  .day>.col>.ev.band:only-of-type .travel svg{width:auto;height:72px}
+  .ev .row{grid-template-columns:72px minmax(0,1fr);gap:12px}
+  .ev .tm{font-size:19px}
+  .ev .tm small{font-size:13px;white-space:nowrap}
+  .ev h3{font-size:clamp(22px,2vw,28px)}
+  .ev .ven{font-size:17px;min-height:28px}
+  .chip{flex-wrap:wrap;row-gap:0;margin-top:10px}
+  .rites{margin-top:8px}
+  .rites li{grid-template-columns:72px minmax(0,1fr);padding:3px 0}
+  .rites::before,.rites .fill{left:84px;top:6px}
+  .rites li::after{left:80.75px;top:12px}
+  .rites .t{font-size:16px}
+  .rites .n{font-size:18px}
+
+  /* screen 6: what to wear */
+  .wear{height:calc(100vh - var(--tabs));display:flex;flex-direction:column;justify-content:center;padding:0;scroll-snap-align:start;scroll-margin-top:var(--tabs)}
+  .wear .car{max-width:min(1400px,94vw)}
+  .card .ph{height:clamp(170px,32vh,320px)}
+
+  /* screen 7: venue and closing */
+  .last{height:calc(100vh - var(--tabs));display:flex;flex-direction:column;justify-content:center;scroll-snap-align:start;scroll-margin-top:var(--tabs)}
+  .venue{padding:0 0 8px}
+  .foot{padding:16px 0 0}
+}
+</style>
 
 <div id="pop" aria-hidden="true"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="popT">
   <button class="x" id="popX" aria-label="Close">×</button>
@@ -400,8 +463,10 @@ const DAYS=[
  {id:'jan30',h:'30 January',wd:'Saturday',tag:'Until next time!',ev:[
    {travel:2,tm:'Morning',title:'Breakfast & Departures',ven:'The Reef',copy:'One last breakfast together, then safe travels home!'}]}];
 
+const AR={lunch:1000/495,haldi:1000/495,sangeet:1000/665,reef:900/603,lawn:1100/731};
+const LAP=matchMedia('(min-width:1024px) and (min-height:680px) and (hover:hover) and (pointer:fine)');
 const evHTML=e=>`<article class="ev rv ${e.img?'pic':'band'}">
-  ${e.img?`<div class="art"><div class="live" data-k="${e.img}"><img src="img/${e.img}.webp" alt="Watercolour of ${esc(e.title)} at ${esc(e.ven)}" loading="lazy"></div></div>`:''}
+  ${e.img?`<div class="art"><div class="live" data-k="${e.img}" style="--ar:${AR[e.img]}"><img src="img/${e.img}.webp" alt="Watercolour of ${esc(e.title)} at ${esc(e.ven)}" loading="lazy"></div></div>`:''}
   ${e.travel?`<div class="travel" aria-hidden="true">${e.travel==1?`<span class="pl">${PLANE}</span><span class="tr">${TRAIN}</span>`:`<span class="tr">${TRAIN}</span><span class="pl" style="transform:scaleX(-1)">${PLANE}</span>`}</div>`:''}
   <div class="txt"><div class="row"><div class="tm">${esc(e.tm)}${e.sub?`<small>${esc(e.sub)}</small>`:''}</div>
   <div><h3>${gl(e.title)}</h3>
@@ -412,7 +477,7 @@ const evHTML=e=>`<article class="ev rv ${e.img?'pic':'band'}">
   ${e.rites?`<ol class="rites" id="rites"><span class="fill"></span>${e.rites.map(([t,n])=>`<li><span class="t">${t}</span><span class="n">${gl(n)}</span></li>`).join('')}</ol>`:''}
   </div>
 </article>`;
-document.getElementById('sched').innerHTML=DAYS.map(d=>`<section class="day" id="${d.id}"><div class="col">
+document.getElementById('sched').innerHTML=DAYS.map(d=>`<section class="day" id="${d.id}"><div class="col" style="--n:${d.ev.length}">
   <div class="dh rv"><h2>${d.h}</h2><div class="wd">${d.wd} · 2027</div><div class="tag">${d.tag}</div>${d.id=='jan28'?'<div class="gloss-hint">New to Indian weddings? Tap any underlined word to learn what it means.</div>':''}</div>
   ${d.ev.map(evHTML).join('')}</div></section>`).join('');
 
@@ -469,9 +534,24 @@ DAYS.forEach(d=>dio.observe(document.getElementById(d.id)));
 
 // wedding rites line fills as you scroll
 const rites=document.getElementById('rites'),fill=rites.querySelector('.fill'),lis=[...rites.querySelectorAll('li')];
-const onScroll=()=>{const r=rites.getBoundingClientRect(),mid=innerHeight*.6;const p=Math.max(0,Math.min(1,(mid-r.top)/r.height));
+const onScroll=()=>{const r=rites.getBoundingClientRect(),mid=innerHeight*(LAP.matches?.95:.6);const p=Math.max(0,Math.min(1,(mid-r.top)/r.height));
   fill.style.height=(p*(r.height-16))+'px';lis.forEach(li=>li.classList.toggle('lit',li.getBoundingClientRect().top+12<mid))};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+// laptops: each scroll moves one whole screen, in the direction you scrolled
+{
+const SNAP=['.hero','.fam','#jan28','#jan29','#jan30','.wear','.last'].map(q=>document.querySelector(q));
+const pts=()=>SNAP.map(el=>Math.round(el.getBoundingClientRect().top+scrollY-(parseFloat(getComputedStyle(el).scrollMarginTop)||0)));
+let lastY=scrollY,dir=0,busy=false,tid=null;
+const settle=()=>{if(!LAP.matches||busy||document.body.classList.contains('locked')||pop.classList.contains('on'))return;
+  const y=scrollY,P=pts();if(P.some(p=>Math.abs(p-y)<3))return;
+  const target=dir>0?P.find(p=>p>y):[...P].reverse().find(p=>p<y);if(target==null)return;
+  busy=true;scrollTo({top:target,behavior:RM?'auto':'smooth'});setTimeout(()=>busy=false,RM?0:750)};
+addEventListener('scroll',()=>{const y=scrollY;if(y!==lastY)dir=Math.sign(y-lastY);lastY=y;
+  if(!('onscrollend' in window)){clearTimeout(tid);tid=setTimeout(settle,140)}},{passive:true});
+if('onscrollend' in window)addEventListener('scrollend',settle);
+addEventListener('wheel',e=>{if(busy&&LAP.matches)e.preventDefault()},{passive:false});
+}
 
 // countdown to the wedding: 29 Jan 2027, 3:00 pm IST
 const T=Date.UTC(2027,0,29,9,30),cd=[...document.querySelectorAll('#cd b')];
