@@ -443,9 +443,7 @@ const GL={
  'Tilak':['ti-luck','The bride\'s family formally welcomes the groom: her brother marks his forehead with a red tilak (vermilion), blesses him and offers gifts, sealing the union between the two families.'],
  'Sangeet':['sun-geet','"Music" in Hindi. An evening of song and dance where both families perform, celebrate and get to know each other before the wedding.'],
  'Haldi':['hul-dee','Family and friends smear a paste of turmeric (haldi) on the bride and groom for blessings and a bridal glow. It\'s joyful and a little messy, and this one comes with a floral twist.'],
- 'Safa':['sah-fa','The traditional Rajasthani turban. Before the procession, colourful safas are tied for the groom\'s family and guests, so come early and get one tied.'],
- 'Baraat Prasthan':['ba-raat pras-thaan','The groom\'s wedding procession (baraat) sets off (prasthan) for the ceremony, with the groom leading and family and friends dancing to music all the way.'],
- 'Baraat Swagat':['ba-raat swa-gat','The welcome (swagat) of the groom\'s procession: the bride\'s family receives the groom and his party with rituals, garlands and warm greetings.'],
+ 'Baraat':['ba-raat','The groom\'s wedding procession. He sets off for the ceremony with family and friends dancing to music all the way, and the bride\'s family welcomes them on arrival.'],
  'Varmala':['var-maa-la','The bride and groom exchange garlands of flowers, each accepting the other. It\'s often playful, with friends lifting the couple to make it harder!'],
  'Phera':['pheh-ra','The heart of the Hindu wedding. The couple walk around a sacred fire, traditionally seven times, making a vow with each round. With the last round, they are married.'],
  'thumka':['thum-ka','A cheeky, rhythmic hip-shake: the signature move of Bollywood dancing. "Maro a thumka" simply means: show us your moves!']};
@@ -463,8 +461,8 @@ const DAYS=[
  {id:'jan29',h:'29 January',wd:'Friday',tag:'The big day is here!',ev:[
    {img:'reef',tm:'Morning',title:'Breakfast',ven:'The Reef',copy:'Sip on some chai and indulge in a hearty spread!'},
    {img:'haldi',tm:'11:00',sub:'am',title:'Haldi, followed by Lunch',ven:'Pelican Deck',copy:"A sunny Haldi with a floral twist — come see what's blooming!",dress:'Shades of Sun'},
-   {img:'lawn',tm:'3:00',sub:'pm onwards',title:'The Wedding',ven:'The Lawn',dress:'Regal Affair',
-    rites:[['3:00 pm','Safa'],['3:30 pm','Baraat Prasthan'],['4:30 pm','Baraat Swagat & Varmala'],['5:30 pm','Phera'],['7:00 pm','Reception']]}]},
+   {img:'lawn',tm:'3:30',sub:'pm onwards',title:'The Wedding',ven:'The Lawn',dress:'Regal Affair',
+    rites:[['3:30 pm','Korath'],['4:00 pm','Baraat'],['5:00 pm','Varmala'],['5:30 pm','Phera'],['6:30 pm','Reception']]}]},
  {id:'jan30',h:'30 January',wd:'Saturday',tag:'Until next time!',ev:[
    {travel:2,tm:'Morning',title:'Breakfast & Departures',ven:'The Reef',copy:'One last breakfast together, then safe travels home!'}]}];
 
@@ -558,8 +556,8 @@ if('onscrollend' in window)addEventListener('scrollend',settle);
 addEventListener('wheel',e=>{if(busy&&LAP.matches)e.preventDefault()},{passive:false});
 }
 
-// countdown to the wedding: 29 Jan 2027, 3:00 pm IST
-const T=Date.UTC(2027,0,29,9,30),cd=[...document.querySelectorAll('#cd b')];
+// countdown to the wedding: 29 Jan 2027, 3:30 pm IST
+const T=Date.UTC(2027,0,29,10,0),cd=[...document.querySelectorAll('#cd b')];
 const tick=()=>{let s=Math.floor((T-Date.now())/1000);
   if(s<=0){document.getElementById('cdLabel').textContent='The celebrations are here!';cd.forEach(b=>b.textContent='0');return}
   const v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];cd.forEach((b,i)=>b.textContent=i?String(v[i]).padStart(2,'0'):v[i])};
