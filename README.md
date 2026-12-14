@@ -1,4 +1,4 @@
-# Pooja & Anirudh — Wedding
+# Anirudh & Pooja — Wedding
 
 An interactive watercolour wedding invitation: guests tap to open the paper card, then see the countdown, families, day-by-day schedule, what to wear and the venue.
 
