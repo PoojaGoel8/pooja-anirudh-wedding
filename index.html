@@ -147,11 +147,15 @@ img{display:block;max-width:100%;height:auto}
 .fam .rel{font-size:clamp(19px,5vw,23px);font-weight:600;color:#2E2C22;margin-top:4px;text-wrap:balance}.fam .rel em{color:var(--mut);font-size:.82em;font-weight:500;margin-right:6px}
 .fam .amp{font:italic 500 40px "Cormorant Garamond",serif;color:var(--red);margin:10px 0 4px}
 .fam .pic{width:100%;max-width:330px;height:auto;margin:22px auto 0}
+.fam .mono{display:block;width:min(230px,60vw);height:auto;margin:0 auto 10px}
 </style>
 <section class="fam" id="family" aria-label="The couple">
   <div class="col">
     <div class="orn" style="margin-top:0"><i></i><b></b><i></i></div>
-    <div class="rv" id="people"></div>
+    <div class="rv">
+      <img class="mono" src="img/monogram.webp" alt="Anirudh and Pooja monogram: the letters A and P with marigolds" width="621" height="464">
+      <div id="people"></div>
+    </div>
     <img class="pic rv" src="img/couple.webp" alt="Watercolour of Anirudh and Pooja by the sea" width="800" height="992">
   </div>
 </section>
@@ -320,6 +324,7 @@ img{display:block;max-width:100%;height:auto}
   .fam{height:100vh;display:grid;align-content:center;padding:0;scroll-snap-align:start}
   .fam .pic{max-width:min(380px,calc((100vh - 120px) * .806))}
   .fam .col>.orn{display:none}
+  .fam .mono{width:min(230px,calc(26vh + 20px));margin-bottom:12px}
 
   /* screens 3-5: one day per screen, events side by side */
   .day{height:calc(100vh - var(--tabs));display:flex;align-items:center;padding:0;scroll-snap-align:start;scroll-margin-top:var(--tabs)}
