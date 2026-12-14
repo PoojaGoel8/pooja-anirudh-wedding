@@ -31,6 +31,7 @@ img{display:block;max-width:100%;height:auto}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px}
 .term{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted var(--red);text-decoration-thickness:1.5px;text-underline-offset:4px}
 .term:hover{color:var(--red)}
+.term,.ev .ven{position:relative}.term::before,.ev .ven::before{content:"";position:absolute;inset:-8px -4px}
 .term::after{content:"i";display:inline-grid;place-items:center;width:10px;height:10px;margin-left:2px;border-radius:50%;background:var(--red);color:#fff;font:italic 600 7.5px/1 Georgia,serif;vertical-align:super;opacity:.85}
 #pop{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(40,28,14,.42);opacity:0;pointer-events:none;transition:opacity .25s}
 #pop.on{opacity:1;pointer-events:auto}
@@ -186,7 +187,7 @@ img{display:block;max-width:100%;height:auto}
 .ev .ven:hover{text-decoration:underline}
 .ev p{margin:6px 0 0}
 .chip{display:flex;width:fit-content;align-items:baseline;gap:8px;margin-top:12px;padding:6px 14px;border-radius:999px;background:#fff6e8;border:1px solid var(--line)}
-.chip small{font-size:13px;color:var(--mut);letter-spacing:.06em}
+.chip small{white-space:nowrap;font-size:13px;color:var(--mut);letter-spacing:.06em}
 .chip b{font:italic 600 18px "Cormorant Garamond",serif;color:var(--red)}
 .travel{display:flex;align-items:flex-end;justify-content:center;gap:14px;margin:6px 0 4px;height:60px;position:relative}
 .travel .pl{transform:translateX(-140px);opacity:0}
@@ -233,6 +234,12 @@ img{display:block;max-width:100%;height:auto}
 }
 @media(min-width:760px) and (max-width:1000px){
   .wear .car{grid-template-columns:repeat(2,minmax(0,1fr));max-width:720px}
+  .day>.col{padding:0 28px}
+  .ev.pic{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px}
+  .ev .row{grid-template-columns:72px minmax(0,1fr);gap:14px}
+  .ev .tm{font-size:20px}
+  .ev h3{font-size:28px}
+  .chip{flex-wrap:wrap;row-gap:0}
 }
 @media(min-width:1200px){.dh h2,.wear h2,.venue h2{font-size:60px}}
 </style>
