@@ -15,7 +15,7 @@
 :root{color-scheme:light;--paper:#FCF0DE;--ink:#3B392C;--mut:#857F66;--red:#C8102E;--gold:#B8862E;--rust:#B8571E;--sea:#0E2050;--line:#E0CFAE}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:70px;overflow-x:clip}
-body{margin:0;background:var(--paper) url(img/paper.jpg) center/720px repeat;color:var(--ink);font:500 17px/1.55 "Cormorant Garamond",Georgia,serif;overflow-x:clip;font-variant-numeric:lining-nums}
+body{margin:0;background:var(--paper) url(img/paper.jpg?v=2) center/1440px repeat;color:var(--ink);font:500 17px/1.55 "Cormorant Garamond",Georgia,serif;overflow-x:clip;font-variant-numeric:lining-nums}
 body.locked{overflow:hidden;height:100vh}
 img{display:block;max-width:100%;height:auto}
 .col{max-width:640px;margin:0 auto;padding:0 22px}
@@ -35,7 +35,7 @@ img{display:block;max-width:100%;height:auto}
 .term::after{content:"i";display:inline-grid;place-items:center;width:10px;height:10px;margin-left:2px;border-radius:50%;background:var(--red);color:#fff;font:italic 600 7.5px/1 Georgia,serif;vertical-align:super;opacity:.85}
 #pop{position:fixed;inset:0;z-index:60;display:grid;place-items:center;padding:20px;background:rgba(40,28,14,.42);opacity:0;pointer-events:none;transition:opacity .25s}
 #pop.on{opacity:1;pointer-events:auto}
-#pop .sheet{position:relative;max-width:440px;width:100%;background:var(--paper) url(img/paper.jpg) center/720px;border-radius:18px;padding:26px 26px 24px;box-shadow:0 24px 60px rgba(40,28,14,.35);transform:translateY(16px) scale(.98);transition:transform .3s}
+#pop .sheet{position:relative;max-width:440px;width:100%;background:var(--paper) url(img/paper.jpg?v=2) center/1440px;border-radius:18px;padding:26px 26px 24px;box-shadow:0 24px 60px rgba(40,28,14,.35);transform:translateY(16px) scale(.98);transition:transform .3s}
 #pop.on .sheet{transform:none}
 #pop h4{margin:0;font:italic 600 32px/1.1 "Cormorant Garamond",serif;color:var(--red)}
 #pop .say{color:var(--mut);font-style:italic;font-size:16px;margin-top:2px}
@@ -59,7 +59,7 @@ img{display:block;max-width:100%;height:auto}
 <!-- ============ GATE: the folded card ============ -->
 <style>
 #gate{position:fixed;inset:0;z-index:50;display:grid;place-items:center;perspective:1400px}
-#gate .door{position:absolute;top:0;bottom:0;width:50.2%;background:var(--paper) url(img/paper.jpg) center/720px;transition:transform 1.3s cubic-bezier(.7,0,.2,1);box-shadow:0 0 40px rgba(80,50,20,.12)}
+#gate .door{position:absolute;top:0;bottom:0;width:50.2%;background:var(--paper) url(img/paper.jpg?v=2) center/1440px;transition:transform 1.3s cubic-bezier(.7,0,.2,1);box-shadow:0 0 40px rgba(80,50,20,.12)}
 #gate .door.l{left:0;transform-origin:left center;border-right:1px solid var(--line)}
 #gate .door.r{right:0;transform-origin:right center;border-left:1px solid var(--line)}
 #gate .door::after{content:"";position:absolute;inset:16px;border:1.2px solid #C9A35A;border-radius:3px}
